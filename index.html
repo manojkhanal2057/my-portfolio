@@ -110,6 +110,8 @@ canvas{object-position:50% 24%}
 .cable{mask-image:linear-gradient(90deg,transparent,#000 13%)}
 @media(max-width:760px){.stage{padding-bottom:218px}canvas{object-position:50% 22%}.place{max-width:51%}.git{color:var(--fg)}}
 @media(min-width:761px){.light figure:after{background:linear-gradient(90deg,var(--bg),transparent 79%),linear-gradient(0deg,var(--bg),transparent 17%)}}
+#latest:not(:empty),.syncLine{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:13px;margin-top:13px;color:var(--sub)}
+#latest strong{color:var(--fg)}#latest a{overflow-wrap:anywhere}.syncLine{justify-content:space-between;margin-top:4px}#refresh{color:var(--orange);padding:5px}#refresh:disabled{opacity:.5}.row span{flex-shrink:0;max-width:44%}.row>div{min-width:0}
 </style>
 </head><body id="top">
 <a class="skip" href="#work">Skip to projects</a>
@@ -135,11 +137,11 @@ canvas{object-position:50% 24%}
 <section class="wrap block" id="work"><div class="sectionHead"><div><small>01 / Projects</small><h2>Selected work<span>.</span></h2></div>
 <div class="filters" role="group" aria-label="Filter selected projects"><button aria-pressed="true">All</button><button aria-pressed="false">Laravel</button><button aria-pressed="false">React</button></div></div>
 <div id="projects"></div>
-<button class="finder allrepos"><span>Browse all 34 public repositories</span><b>⌕</b></button>
-<dialog id="detail"><button class="close" aria-label="Close project">×</button><div id="case"></div></dialog>
+<button class="finder allrepos"><span>Browse public repositories</span><b>⌕</b></button>
+<div id="latest"></div><dialog id="detail"><button class="close" aria-label="Close project">×</button><div id="case"></div></dialog>
 <dialog id="library" aria-label="Repository explorer"><button class="close" aria-label="Close repository search">×</button><h3>Repository explorer</h3>
 <input id="search" type="search" autocomplete="off" aria-label="Search public repositories" placeholder="Search by project, language or category">
-<div id="count" class="tags" role="status"></div><div id="archive"></div></dialog>
+<div class="syncLine"><span id="syncText" role="status"></span><button id="refresh">Refresh ↻</button></div><div id="count" class="tags" role="status"></div><div id="archive"></div></dialog>
 </section>
 <section class="wrap block bio" id="about"><div><small>02 / About</small><h2>Code &amp; classroom<span>.</span></h2>
 <p>I’m a BIM graduate based in Dhangadhi, Nepal. At BG Infotechs I work on everything from public booking forms to the admin panels that staff use to manage requests.</p>
@@ -172,7 +174,7 @@ const notes=[
 const extra=[
  ['ExpenseTracker','HTML','Expense tracker'],['sudurpaschim-sports-council','HTML','Council website'],['AerosanHub','HTML','Aerosan HUB'],['badimalika-auto-sales','HTML','Auto sales'],['Ugratara-Rehabilitation','HTML','Rehabilitation'],['Bahira-sangh-kailali','JavaScript','Kailali'],['farwestrealestate','HTML','Real estate'],['BgInfoTech','HTML','Company website'],['Bg_InfoTechsFrontEnd','HTML','Frontend'],['BgDigitalMarketing','HTML','Marketing'],['SchoolWebsite','HTML','Education'],['JCI','HTML','Website'],['studySync','HTML','Practice'],['UsabilityHub','HTML','Practice'],['tour-travel','HTML','Travel'],['attariya-hosp-static','HTML','Static website'],['Attariya-Hospital-React','GitHub','Repository'],['my-portfolio','HTML','Portfolio'],['portfolio','HTML','Portfolio'],['bootstrap-portfoflio','HTML','Portfolio'],['Portfolio_bhim','HTML','Portfolio'],['Manoj-demo','HTML','Demo'],['firstProject','HTML','Practice'],['myRepo','HTML','Repository'],['backend','GitHub','Practice'],['localrepo','GitHub','Repository'],['newrepo','GitHub','Repository'],['manojkhanal2057','README','Profile']
 ];
-const catalog=[...projects.map(([title,slug,stack])=>[slug,stack,title]),...extra];
+const baseline=[...projects.map(([title,slug,stack])=>[slug,stack,title]),...extra];
 const link=slug=>'href="'+github+slug+'" target="_blank" rel="noopener noreferrer"';
 const art=i=>{
  const [name,slug,stack,desc,bg,ink,shape]=projects[i];
@@ -195,13 +197,78 @@ function openCase(i){
 }
 $('#projects').onclick=e=>{const b=e.target.closest('[data-project]');if(b)openCase(+b.dataset.project)};
 document.querySelectorAll('.filters button').forEach(btn=>btn.onclick=()=>{document.querySelector('.filters [aria-pressed=true]').setAttribute('aria-pressed','false');btn.setAttribute('aria-pressed','true');render(btn.textContent)});
-function findRepos(){
- const key=$('#search').value.toLowerCase().trim();
- const rows=catalog.filter(row=>row.join(' ').toLowerCase().includes(key));
- $('#archive').innerHTML=rows.map(([slug,tech,label])=>'<a class="row" '+link(slug)+'><div>'+slug+'<div class="kind">'+label+'</div></div><span>'+tech+' ↗</span></a>').join('');
- $('#count').textContent=rows.length?rows.length+' of '+catalog.length+' public repositories':'No matches. Try Laravel, React or HTML.';
+const labels=new Map(baseline.map(row=>[row[0].toLowerCase(),row]));
+let catalog=baseline, syncing=false, checkedAt=0;
+const interval=300000, account='manojkhanal2057';
+function publicList(records){
+ const unique=new Map();
+ for(const r of records){
+  if(r.private!==false||r.owner?.login?.toLowerCase()!==account||typeof r.name!=='string'||!/^[-a-zA-Z0-9_.]+$/.test(r.name)||['.','..'].includes(r.name))continue;
+  const key=r.name.toLowerCase(),info=labels.get(key);
+  unique.set(key,[r.name,info?.[1]||r.language||'GitHub',info?.[2]||r.description?.slice(0,110)||'Public repository']);
+ }
+ return Array.from(unique.values());
 }
-function openRepos(){toggleMenu(false);$('#search').value='';findRepos();$('#library').showModal();$('#search').focus();$('#archive').scrollTop=0}
+async function fetchPublic(){
+ const all=[];
+ for(let p=1;;p++){
+  const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000);
+  try{
+   const response=await fetch('https://api.github.com/users/'+account+'/repos?type=owner&sort=created&direction=desc&per_page=100&page='+p,{credentials:'omit',cache:'no-store',signal:abort.signal});
+   if(!response.ok)throw Error('GitHub unavailable');
+   const batch=await response.json();
+   if(!Array.isArray(batch))throw Error('Unexpected response');
+   all.push(...batch);
+   if(batch.length<100)break;
+  }finally{clearTimeout(timeout)}
+ }
+ return publicList(all);
+}
+function updateIndex(){
+ $('.allrepos span').textContent='Browse all '+catalog.length+' public repositories';
+ findRepos();
+}
+async function syncPublic(force=false){
+ if(syncing||(!force&&Date.now()-checkedAt<interval))return;
+ syncing=true;
+ $('#refresh').disabled=true;
+ $('#syncText').textContent='Checking GitHub…';
+ try{
+  catalog=await fetchPublic();
+  $('#syncText').textContent='GitHub · Newest first · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  $('#latest').replaceChildren();
+  if(catalog.length){
+   const heading=document.createElement('strong');heading.textContent='Latest repos';
+   $('#latest').append(heading);
+   for(const [name] of catalog.slice(0,3)){
+    const a=document.createElement('a');a.href=github+name;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name+' ↗';$('#latest').append(a)
+   }
+  }
+  updateIndex();
+ }catch{
+  $('#syncText').textContent='Saved list · GitHub unavailable';
+ }finally{
+  checkedAt=Date.now();syncing=false;$('#refresh').disabled=false;
+ }
+}
+function findRepos(){
+ const key=$('#search').value.trim().toLowerCase();
+ const rows=catalog.filter(row=>row.join(' ').toLowerCase().includes(key));
+ const fragment=document.createDocumentFragment();
+ for(const [slug,tech,label] of rows){
+  const a=document.createElement('a'),title=document.createElement('div'),kind=document.createElement('div'),lang=document.createElement('span');
+  a.className='row';a.href=github+slug;a.target='_blank';a.rel='noopener noreferrer';
+  title.textContent=slug;kind.className='kind';kind.textContent=label;lang.textContent=tech+' ↗';
+  title.append(kind);a.append(title,lang);fragment.append(a);
+ }
+ $('#archive').replaceChildren(fragment);
+ $('#count').textContent=rows.length?rows.length+' of '+catalog.length+' public repositories':(catalog.length?'No matches. Try Laravel, React or HTML.':'No public repositories.');
+}
+$('#refresh').onclick=()=>syncPublic(true);
+updateIndex();syncPublic();
+setInterval(()=>{if(!document.hidden)syncPublic()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPublic()});
+function openRepos(){syncPublic();toggleMenu(false);$('#search').value='';findRepos();$('#library').showModal();$('#search').focus();$('#archive').scrollTop=0}
 document.querySelectorAll('.finder').forEach(b=>b.onclick=openRepos);
 $('#search').oninput=findRepos;
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('dialog[open]')){e.preventDefault();openRepos()}});
