@@ -133,6 +133,57 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 @media(max-width:570px){article{display:block}.poster{height:auto;aspect-ratio:2.25}.card{padding:12px 15px}.card h3{font-size:19px}.cardLinks{font-size:13px;gap:16px}.tags{font-size:10px}.filters button{padding:6px 11px}.intro .actions{gap:12px}.intro .git,.cv{font-size:12px}.intro .primary{font-size:12px}#projects{gap:18px}.sectionHead{gap:12px}}
 @media(max-width:380px){.intro .git svg{display:none}.intro .primary{padding:10px}.filters button{font-size:12px}.cardLinks{gap:9px}}
 @media(prefers-reduced-motion:reduce){body:not(.paused) .timeline.seen div{animation:none}}
+
+/* Appointment walkthrough */
+#behind-the-screen{scroll-margin-top:4px}
+#behind-the-screen *{animation:none;transition:none;min-width:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#behind-the-screen .demo-note{font-size:15px;margin:12px 0 24px}
+.flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.flow-panel{display:flex;flex-direction:column;gap:16px;padding:clamp(17px,2vw,26px);border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:0;align-items:stretch}
+.flow-panel h3{font-size:21px;letter-spacing:-.65px;line-height:1.35}
+.flow-panel fieldset{border:0;padding:0;margin:0}
+.flow-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-fields .wide{grid-column:1/-1}
+.flow-fields label{display:block;font-size:13px;font-weight:600}
+.flow-fields select,.flow-fields input[type=date]{font:normal 16px Arial,sans-serif;display:block;width:100%;max-width:100%;height:44px;padding:8px 10px;margin:5px 0 0;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--sub) 52%,var(--panel));border-radius:8px}
+.flow-fields #date-help{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.flow-fields .check{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:400;color:var(--fg);padding:4px 0}
+.flow-fields input[type=checkbox]{flex:none;width:19px;height:19px;margin:0;accent-color:var(--orange)}
+#flow-error:not(:empty){font-size:14px;color:var(--orange);margin-top:8px}
+#behind-the-screen [aria-invalid=true]{border-color:var(--orange);outline:2px solid var(--orange);outline-offset:2px}
+.flow-panel button{font-size:14px;min-height:44px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:8px 16px}
+.flow-panel button:hover:enabled{filter:brightness(1.12);text-decoration:underline}
+.flow-panel button:disabled{cursor:default;opacity:.56}
+.flow-panel fieldset:disabled select,.flow-panel fieldset:disabled input{opacity:.65}
+.flow-panel .send-demo{display:block;width:100%;background:#ff895b;color:#111622;margin-top:14px}
+.desk-top,.decisions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desk-top{justify-content:space-between}
+.badge{border:1px solid currentColor;color:var(--sub);font-size:12px;font-weight:600;padding:4px 12px;border-radius:30px}
+.badge[data-status=pending]{color:var(--orange)}
+.badge[data-status=confirmed]{color:#66e4bc}.badge[data-status=cancelled]{color:#ff9a9a}
+.light .badge[data-status=confirmed]{color:#086349}.light .badge[data-status=cancelled]{color:#982a39}
+.desk .empty{margin:auto;text-align:center;padding:24px 0}
+.empty svg{color:var(--orange);margin:0 auto 12px;display:block}
+.desk p{font-size:14px;line-height:1.5;margin:5px 0 0}
+.desk dl{margin:0;grid-template-columns:42% 58%;font-size:14px}
+.desk dt,.desk dd{padding:9px 0;overflow-wrap:anywhere}
+.desk dt{color:var(--sub)}.desk dd{color:var(--fg);font-weight:600}
+#flow-result{border-top:1px solid var(--line);padding:12px 0 2px}
+.decisions{margin-top:auto;gap:8px}
+#approve-demo{background:#72e2be;color:#102321}
+#reject-demo{border-color:currentColor;color:#ffabab}
+.light #reject-demo{color:#9d2c3e}
+#clear-demo{border:none;color:var(--sub);margin-left:auto;padding:6px}
+.flow-guide{list-style:none;counter-reset:guide;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0;margin:22px 0 0}
+.flow-guide li{counter-increment:guide;font-size:14px;color:var(--sub);line-height:1.55}
+.flow-guide strong{display:block;font-size:15px;color:var(--fg);margin-bottom:3px}
+.flow-guide strong:before{content:"0" counter(guide) " / ";color:var(--orange);font:12px monospace}
+#behind-the-screen :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#behind-the-screen :is(button,input,select,[tabindex]){scroll-margin-block:110px 35px}
+@media(max-width:850px){.flow-grid{grid-template-columns:1fr}.flow-guide{grid-template-columns:1fr;gap:12px}.desk .empty{padding:12px 0}.flow-grid{gap:12px}}
+@media(max-width:510px){.flow-fields{grid-template-columns:1fr}.flow-panel button{padding-inline:12px}.flow-panel h3{font-size:19px}.desk dl{font-size:13px}.decisions button{flex:1}.decisions #clear-demo{flex-basis:100%}.desk-top{gap:6px}}
+@media(min-width:851px) and (max-width:990px){.flow-fields{grid-template-columns:1fr}}
 </style>
 </head><body id="top">
 <a class="skip" href="#work">Skip to projects</a>
@@ -164,7 +215,61 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 <input id="search" type="search" autocomplete="off" aria-label="Search public repositories" placeholder="Search by project, language or category">
 <div class="syncLine"><span id="syncText" role="status"></span><button id="refresh">Refresh ↻</button></div><div id="count" class="tags" role="status"></div><div id="archive"></div></dialog>
 </section>
-<section class="wrap block bio" id="about"><div><small>02 / About</small><h2>Code &amp; classroom<span>.</span></h2>
+<section class="wrap block" id="behind-the-screen" aria-labelledby="flow-title">
+ <small>02 / Attariya Hospital · Interactive demo</small>
+ <h2 id="flow-title">Behind the screen</h2>
+ <p class="demo-note">Try both sides of an appointment request. Only fictional details are used, and nothing is sent to the hospital.</p>
+ <div class="flow-grid">
+  <form id="demo-booking" class="flow-panel" aria-labelledby="booking-title" autocomplete="off" novalidate>
+   <h3 id="booking-title">Request an appointment</h3>
+   <fieldset>
+    <legend class="visually-hidden">Sample appointment</legend>
+    <div class="flow-fields">
+     <label class="wide">Sample patient &amp; phone
+      <select id="sample-person" required><option value="0">Mina Demo · 0000000001</option><option value="1">Ravi Demo · 0000000002</option></select>
+     </label>
+     <label>Department
+      <select id="sample-dept" required><option value="">Choose…</option><option>Cardiology</option><option>General Medicine</option><option>Paediatrics</option></select>
+     </label>
+     <label>Doctor (optional)
+      <select id="sample-doctor"><option value="">No preference</option></select>
+     </label>
+     <label class="wide">Preferred date
+      <input id="sample-date" type="date" required aria-describedby="date-help">
+      <span id="date-help">Today or later in Nepal.</span>
+     </label>
+     <label class="wide check"><input type="checkbox" id="sample-consent" required> I agree to use these sample details in the demo.</label>
+    </div>
+    <div id="flow-error" role="alert"></div>
+    <button type="submit" class="send-demo">Submit request</button>
+   </fieldset>
+  </form>
+  <div class="flow-panel desk" role="region" aria-labelledby="desk-title">
+   <div class="desk-top"><h3 id="desk-title" tabindex="-1">Admin panel</h3><span class="badge" id="demo-state">No request</span></div>
+   <div class="empty" id="flow-empty">
+    <svg width="44" height="44" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="7" width="32" height="29" rx="5"/><path d="M12 4v7m16-7v7M4 16h32M15 26h10m-5-5v10"/></svg>
+    <strong>Waiting for a request</strong>
+    <p>Submit the form to review the appointment here.</p>
+   </div>
+   <div id="review" hidden>
+    <dl><dt>Patient</dt><dd></dd><dt>Phone</dt><dd></dd><dt>Department</dt><dd></dd><dt>Doctor</dt><dd></dd><dt>Preferred date</dt><dd></dd></dl>
+    <p id="flow-result" tabindex="-1"></p>
+   </div>
+   <div class="decisions">
+    <button type="button" id="approve-demo" disabled>Approve</button>
+    <button type="button" id="reject-demo" disabled>Reject</button>
+    <button type="button" id="clear-demo">Reset demo</button>
+   </div>
+   <div class="visually-hidden" id="flow-notice" role="status" aria-atomic="true"></div>
+  </div>
+ </div>
+ <ol class="flow-guide">
+  <li><strong>Validation</strong>The form checks the sample contact details, department, date and consent.</li>
+  <li><strong>Saving</strong>The browser keeps one pending request until you reset the demo or reload the page.</li>
+  <li><strong>Status change</strong>Approve marks the request as confirmed, and Reject marks it as cancelled.</li>
+ </ol>
+</section>
+<section class="wrap block bio" id="about"><div><small>03 / About</small><h2>Code &amp; classroom<span>.</span></h2>
 <div class="timeline">
 <div><small>Feb 2025 – Present</small><strong>Web Developer · BG Infotechs</strong><p>From a hospital appointment flow to a travel booking site, I build public pages and the tools staff use behind them.</p></div>
 <div><small>Teaching</small><strong>Web Development Trainer</strong><span>HTML, CSS, JavaScript and React workshops</span></div>
@@ -172,7 +277,7 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 <div><div id="skills"><h3>Skills &amp; tools</h3>
 <dl><dt>Frontend</dt><dd>HTML, CSS, JavaScript, React, Tailwind CSS</dd><dt>Backend</dt><dd>PHP, Laravel, Blade, Filament, MySQL</dd><dt>Workflow</dt><dd>Git, GitHub, Vite, cPanel</dd></dl></div>
 <div class="activity"><a href="https://github.com/manojkhanal2057" target="_blank" rel="noopener"><strong id="total"></strong>GitHub ↗</a><div id="heat" aria-hidden="true"></div><small>Snapshot · 02 Jan 2026 – 01 Jan 2027</small></div></div></section>
-<section class="wrap block" id="contact"><small>03 / Contact</small><h2>Let’s talk<span>.</span></h2><p>Have a project, a role or a workshop in mind?</p>
+<section class="wrap block" id="contact"><small>04 / Contact</small><h2>Let’s talk<span>.</span></h2><p>Have a project, a role or a workshop in mind?</p>
 <div class="actions"><a id="email" href="mailto:khanalmanoj2000@gmail.com">khanalmanoj2000@gmail.com ↗</a><button id="copy" aria-live="polite">Copy email</button><a class="git" href="https://www.linkedin.com/in/manoj-khanal/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
 <details><summary>Write a message <span>+</span></summary><form><label>Your name<input name="visitor" required maxlength="80" autocomplete="name"></label><label>Your email<input type="email" name="reply" required autocomplete="email"></label><label>Message<textarea required name="message" rows="4" maxlength="1200"></textarea></label><button class="primary">Open email draft ↗</button><output aria-live="polite"></output></form></details>
 </section></main>
@@ -199,7 +304,7 @@ function render(filter){
  $('#projects').innerHTML=[0,1,2,3,5,4].map(i=>{
  const [name,slug,stack]=projects[i];
  if(filter!=='All'&&!stack.includes(filter))return '';
- return '<article><button class="poster" data-project="'+i+'" aria-label="Explore '+name+'">'+preview(i)+'</button><div class="card"><h3><button data-project="'+i+'">'+name+'</button></h3><div class="tags">'+stack+'</div><div class="cardLinks"><button data-project="'+i+'">'+(i===4?'Try demo +':'Case study +')+'</button>'+demoLink(i)+'<a '+link(slug)+'>Source ↗</a></div></div></article>'
+ return '<article><button class="poster" data-project="'+i+'" aria-label="Explore '+name+'">'+preview(i)+'</button><div class="card"><h3><button data-project="'+i+'">'+name+'</button></h3><div class="tags">'+stack+'</div><div class="cardLinks"><button data-project="'+i+'">'+(i===4?'Try demo +':'Case study +')+'</button>'+(i===0?'<a href="#behind-the-screen" aria-label="Try the appointment demo">Demo ↓</a>':'')+demoLink(i)+'<a '+link(slug)+'>Source ↗</a></div></div></article>'
  }).join('');
 }
 render('All');
@@ -305,7 +410,7 @@ try{document.documentElement.classList.toggle('light',localStorage.theme==='ligh
 $('#mode').onclick=()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.theme=light?'light':'dark'}catch{}};
 const email=$('#email').href.slice(7);
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(email);$('#copy').textContent='Copied!'}catch{window.prompt('Copy email',email)}setTimeout(()=>$('#copy').textContent='Copy email',2000)};
-$('form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);const enc=encodeURIComponent;location.href='mailto:'+email+'?subject='+enc('Portfolio enquiry from '+data.get('visitor'))+'&body='+enc(data.get('message')+'\n\n'+data.get('visitor')+'\n'+data.get('reply'));$('output').textContent='Send from your email app. If it didn’t open, copy my address above.'};
+$('#contact form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);const enc=encodeURIComponent;location.href='mailto:'+email+'?subject='+enc('Portfolio enquiry from '+data.get('visitor'))+'&body='+enc(data.get('message')+'\n\n'+data.get('visitor')+'\n'+data.get('reply'));$('#contact output').textContent='Send from your email app. If it didn’t open, copy my address above.'};
 // Draw a seeded landscape. Each ridge is built from a line of hand-placed peaks.
 const c=$('#art'),g=c.getContext('2d');let scene=0;
 function landscape(){
@@ -373,5 +478,84 @@ $('#heat').innerHTML=days.join('');
 $('#total').textContent=Object.values(contributions).reduce((n,v)=>n+v,0)+' contributions';
 const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}});
 observer.observe($('.timeline'));
+
+// Self-contained, synthetic data only. No request leaves this page.
+(() => {
+ const form = $('#demo-booking');
+ const patient = $('#sample-person'), department = $('#sample-dept'), doctor = $('#sample-doctor');
+ const date = $('#sample-date'), consent = $('#sample-consent');
+ const approve = $('#approve-demo'), reject = $('#reject-demo'), reset = $('#clear-demo');
+ const notice = $('#flow-notice'), result = $('#flow-result'), badge = $('#demo-state');
+ const people = [['Mina Demo','0000000001'],['Ravi Demo','0000000002']];
+ const doctors = new Map([['Cardiology','Dr. A (demo)'],['General Medicine','Dr. B (demo)'],['Paediatrics','Dr. C (demo)']]);
+ const calendar = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kathmandu',year:'numeric',month:'2-digit',day:'2-digit'});
+ const today = () => {
+  const fields = Object.fromEntries(calendar.formatToParts(new Date()).map(p=>[p.type,p.value]));
+  return [fields.year,fields.month,fields.day].join('-');
+ };
+ let request = null;
+ function refreshDoctors(){
+  const name = doctors.get(department.value);
+  doctor.replaceChildren(new Option('No preference',''));
+  if(name) doctor.add(new Option(name,name));
+ }
+ function clearError(){
+  const prev = form.querySelector('[aria-invalid]');
+  if(prev){prev.removeAttribute('aria-invalid');prev.removeAttribute('aria-errormessage')}
+  $('#flow-error').textContent='';
+ }
+ function invalid(input,message){
+  $('#flow-error').textContent=message;
+  input.setAttribute('aria-invalid','true');
+  input.setAttribute('aria-errormessage','flow-error');
+  input.focus();
+ }
+ function paint(){
+  const state=request?.status;
+  const pending=state==='pending';
+  badge.dataset.status=state||'';
+  badge.textContent=state ? state[0].toUpperCase()+state.slice(1) : 'No request';
+  form.querySelector('fieldset').disabled=Boolean(request);
+  form.querySelector('button').textContent=request?'Request submitted':'Submit request';
+  approve.disabled=reject.disabled=!pending;
+  $('#flow-empty').hidden=Boolean(request);
+  $('#review').hidden=!request;
+  const data=request?[request.name,request.phone,request.department,request.doctor||'No preference',request.preferred_date]:[];
+  $('#review').querySelectorAll('dd').forEach((cell,i)=>cell.textContent=data[i]||'');
+  result.textContent=pending?'Pending review. Approve or reject this sample request.':request?'Request '+state+'. Reset the demo to try another request.':'';
+  notice.textContent=request?request.name+' · '+badge.textContent:'';
+ }
+ function clearDemo(){
+  request=null;form.reset();refreshDoctors();clearError();
+  date.min=today();date.value=date.min;paint();
+ }
+ department.addEventListener('change',refreshDoctors);
+ form.addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid'))clearError()});
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(request)return;
+  clearError();
+  const [name,phone]=people[patient.selectedIndex]||[];
+  if(!name||name.length<2||name.length>100||!/^[0-9+\s-]{7,20}$/.test(phone))return invalid(patient,'Choose a sample patient.');
+  if(!doctors.has(department.value))return invalid(department,'Choose a department to continue.');
+  if(doctor.value&&doctor.value!==doctors.get(department.value))return invalid(doctor,'Choose a listed doctor or no preference.');
+  date.min=today();
+  if(!date.value||!date.validity.valid)return invalid(date,'Choose today or a later date in Nepal.');
+  if(!consent.checked)return invalid(consent,'Please agree to use the sample details.');
+  request={name,phone,department:department.value,doctor:doctor.value,preferred_date:date.value,status:'pending'};
+  paint();
+  $('#desk-title').focus({preventScroll:true});
+  $('.desk').scrollIntoView({behavior:'instant',block:'nearest'});
+ });
+ function decide(status){
+  if(request?.status!=='pending')return;
+  request.status=status;paint();result.focus({preventScroll:true});
+  result.scrollIntoView({behavior:'instant',block:'nearest'});
+ }
+ approve.onclick=()=>decide('confirmed');
+ reject.onclick=()=>decide('cancelled');
+ reset.onclick=()=>{clearDemo();notice.textContent='Demo reset. No requests.';patient.focus({preventScroll:true});form.scrollIntoView({behavior:'instant',block:'nearest'})};
+ clearDemo();
+})();
 </script></body></html>
 
