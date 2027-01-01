@@ -134,56 +134,43 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 @media(max-width:380px){.intro .git svg{display:none}.intro .primary{padding:10px}.filters button{font-size:12px}.cardLinks{gap:9px}}
 @media(prefers-reduced-motion:reduce){body:not(.paused) .timeline.seen div{animation:none}}
 
-/* Appointment walkthrough */
-#behind-the-screen{scroll-margin-top:4px}
-#behind-the-screen *{animation:none;transition:none;min-width:0}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#behind-the-screen .demo-note{font-size:15px;margin:12px 0 24px}
-.flow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.flow-panel{display:flex;flex-direction:column;gap:16px;padding:clamp(17px,2vw,26px);border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:0;align-items:stretch}
-.flow-panel h3{font-size:21px;letter-spacing:-.65px;line-height:1.35}
-.flow-panel fieldset{border:0;padding:0;margin:0}
-.flow-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.flow-fields .wide{grid-column:1/-1}
-.flow-fields label{display:block;font-size:13px;font-weight:600}
-.flow-fields select,.flow-fields input[type=date]{font:normal 16px Arial,sans-serif;display:block;width:100%;max-width:100%;height:44px;padding:8px 10px;margin:5px 0 0;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--sub) 52%,var(--panel));border-radius:8px}
-.flow-fields #date-help{display:block;font-size:12px;font-weight:400;margin-top:4px}
-.flow-fields .check{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:400;color:var(--fg);padding:4px 0}
-.flow-fields input[type=checkbox]{flex:none;width:19px;height:19px;margin:0;accent-color:var(--orange)}
-#flow-error:not(:empty){font-size:14px;color:var(--orange);margin-top:8px}
-#behind-the-screen [aria-invalid=true]{border-color:var(--orange);outline:2px solid var(--orange);outline-offset:2px}
-.flow-panel button{font-size:14px;min-height:44px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:8px 16px}
-.flow-panel button:hover:enabled{filter:brightness(1.12);text-decoration:underline}
-.flow-panel button:disabled{cursor:default;opacity:.56}
-.flow-panel fieldset:disabled select,.flow-panel fieldset:disabled input{opacity:.65}
-.flow-panel .send-demo{display:block;width:100%;background:#ff895b;color:#111622;margin-top:14px}
-.desk-top,.decisions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.desk-top{justify-content:space-between}
-.badge{border:1px solid currentColor;color:var(--sub);font-size:12px;font-weight:600;padding:4px 12px;border-radius:30px}
-.badge[data-status=pending]{color:var(--orange)}
-.badge[data-status=confirmed]{color:#66e4bc}.badge[data-status=cancelled]{color:#ff9a9a}
-.light .badge[data-status=confirmed]{color:#086349}.light .badge[data-status=cancelled]{color:#982a39}
-.desk .empty{margin:auto;text-align:center;padding:24px 0}
-.empty svg{color:var(--orange);margin:0 auto 12px;display:block}
-.desk p{font-size:14px;line-height:1.5;margin:5px 0 0}
-.desk dl{margin:0;grid-template-columns:42% 58%;font-size:14px}
-.desk dt,.desk dd{padding:9px 0;overflow-wrap:anywhere}
-.desk dt{color:var(--sub)}.desk dd{color:var(--fg);font-weight:600}
-#flow-result{border-top:1px solid var(--line);padding:12px 0 2px}
-.decisions{margin-top:auto;gap:8px}
-#approve-demo{background:#72e2be;color:#102321}
-#reject-demo{border-color:currentColor;color:#ffabab}
-.light #reject-demo{color:#9d2c3e}
-#clear-demo{border:none;color:var(--sub);margin-left:auto;padding:6px}
-.flow-guide{list-style:none;counter-reset:guide;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0;margin:22px 0 0}
-.flow-guide li{counter-increment:guide;font-size:14px;color:var(--sub);line-height:1.55}
-.flow-guide strong{display:block;font-size:15px;color:var(--fg);margin-bottom:3px}
-.flow-guide strong:before{content:"0" counter(guide) " / ";color:var(--orange);font:12px monospace}
-#behind-the-screen :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-#behind-the-screen :is(button,input,select,[tabindex]){scroll-margin-block:110px 35px}
-@media(max-width:850px){.flow-grid{grid-template-columns:1fr}.flow-guide{grid-template-columns:1fr;gap:12px}.desk .empty{padding:12px 0}.flow-grid{gap:12px}}
-@media(max-width:510px){.flow-fields{grid-template-columns:1fr}.flow-panel button{padding-inline:12px}.flow-panel h3{font-size:19px}.desk dl{font-size:13px}.decisions button{flex:1}.decisions #clear-demo{flex-basis:100%}.desk-top{gap:6px}}
-@media(min-width:851px) and (max-width:990px){.flow-fields{grid-template-columns:1fr}}
+.labTop,.labMeta,.labControls,#labChoices{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.labTop{align-items:end;margin-bottom:20px}
+#labChoices{gap:6px}
+#labChoices button,.labControls button{font-size:14px;border-radius:24px;border:1px solid var(--line);padding:9px 16px;min-height:42px}
+#labChoices [aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.labBody{display:grid;grid-template-columns:42% 58%;border:1px solid var(--line);background:var(--panel);border-radius:18px;overflow:hidden}
+.labBrief,.labEditor{padding:clamp(16px,2vw,28px);min-width:0;display:flex;flex-direction:column}
+.labMeta{font:13px/1.4 monospace;color:var(--sub)}
+.labMeta strong{color:var(--orange)}
+.labBrief h3{font-size:clamp(20px,2vw,26px);line-height:1.18;letter-spacing:-.035em;margin:16px 0 8px}
+#labHint,#labAnswer{font-size:15px;color:var(--sub)}
+#labAnswer{margin:10px 0 14px;color:var(--fg)}
+.labControls{margin-top:auto;justify-content:flex-start}
+#labNext{background:var(--orange);color:var(--bg);font-weight:bold}
+.labEditor{background:#0b1423;color:#edefff;justify-content:center}
+.labEditor .labMeta{color:#bbc9da;border-bottom:1px solid #29394e;padding-bottom:14px;margin-bottom:10px}
+#labFile:before{content:'</> ';color:#ff986c}
+#labTest{color:#ffad86}
+#labTest.pass{color:#72e6c5}
+#labLines button{width:100%;display:flex;align-items:baseline;text-align:left;padding:11px 6px;min-height:44px;gap:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(13px,1.25vw,16px)/1.5 monospace;border-radius:6px;color:#e1eaff}
+#labLines button:before{content:attr(data-line);color:#92a4bc;font-size:12px}
+#labLines button:enabled:hover,#labLines button:focus-visible{background:#1d2c40}
+#labLines button.miss{background:#462732}
+#labLines button.hit{background:#123b38;color:#81f7d3}
+#labLines button:disabled{cursor:default}
+#labLines code{font:inherit;min-width:0}#labLines .word{color:#c3a3ff;font-weight:500}
+#labLines .num{font-style:normal;color:#ffbb93}
+#playground :focus-visible{outline-offset:1px}
+@media(max-width:800px){.labBody{grid-template-columns:1fr}.labBrief{display:contents}.labBrief>*{margin-inline:16px}.labBrief .labMeta{margin-top:18px}.labBrief h3{margin:12px 16px 6px}.labEditor{margin-top:14px;padding:14px 10px}.labEditor .labMeta{padding-inline:6px}#labAnswer,.labControls{order:1}.labControls{margin-bottom:16px;gap:6px}#labChoices button,.labControls button{padding-inline:12px;font-size:13px}#labLines button{gap:8px}}
+#orbit{display:none}
+@media(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='29' viewBox='0 0 27 29'%3E%3Cpath d='M2 2L24 15L14 16L8 26Z' fill='%23ff8556' stroke='%2309101c' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M5 6L9 20' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 2 2,auto}
+#orbit.visible{display:block;position:fixed;top:0;left:0;pointer-events:none;z-index:99999;width:32px;height:32px;margin:-16px;border-radius:50%;border:1px solid var(--orange);transition:width .16s,height .16s,margin .16s,background .16s;will-change:transform}
+#orbit.hot{width:42px;height:42px;margin:-21px;background:#ff855625}
+}
+@media(min-width:801px){.labEditor{grid-area:1/2/3/3}.labBrief{padding-bottom:0}.labBottom{padding:0 clamp(16px,2vw,28px) clamp(16px,2vw,28px);align-self:end}.labBody{grid-template-rows:auto 1fr}}
+@media(max-width:800px){.labBottom{padding-inline:16px}}
 </style>
 </head><body id="top">
 <a class="skip" href="#work">Skip to projects</a>
@@ -215,60 +202,20 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 <input id="search" type="search" autocomplete="off" aria-label="Search public repositories" placeholder="Search by project, language or category">
 <div class="syncLine"><span id="syncText" role="status"></span><button id="refresh">Refresh ↻</button></div><div id="count" class="tags" role="status"></div><div id="archive"></div></dialog>
 </section>
-<section class="wrap block" id="behind-the-screen" aria-labelledby="flow-title">
- <small>02 / Attariya Hospital · Interactive demo</small>
- <h2 id="flow-title">Behind the screen</h2>
- <p class="demo-note">Try both sides of an appointment request. Only fictional details are used, and nothing is sent to the hospital.</p>
- <div class="flow-grid">
-  <form id="demo-booking" class="flow-panel" aria-labelledby="booking-title" autocomplete="off" novalidate>
-   <h3 id="booking-title">Request an appointment</h3>
-   <fieldset>
-    <legend class="visually-hidden">Sample appointment</legend>
-    <div class="flow-fields">
-     <label class="wide">Sample patient &amp; phone
-      <select id="sample-person" required><option value="0">Mina Demo · 0000000001</option><option value="1">Ravi Demo · 0000000002</option></select>
-     </label>
-     <label>Department
-      <select id="sample-dept" required><option value="">Choose…</option><option>Cardiology</option><option>General Medicine</option><option>Paediatrics</option></select>
-     </label>
-     <label>Doctor (optional)
-      <select id="sample-doctor"><option value="">No preference</option></select>
-     </label>
-     <label class="wide">Preferred date
-      <input id="sample-date" type="date" required aria-describedby="date-help">
-      <span id="date-help">Today or later in Nepal.</span>
-     </label>
-     <label class="wide check"><input type="checkbox" id="sample-consent" required> I agree to use these sample details in the demo.</label>
-    </div>
-    <div id="flow-error" role="alert"></div>
-    <button type="submit" class="send-demo">Submit request</button>
-   </fieldset>
-  </form>
-  <div class="flow-panel desk" role="region" aria-labelledby="desk-title">
-   <div class="desk-top"><h3 id="desk-title" tabindex="-1">Admin panel</h3><span class="badge" id="demo-state">No request</span></div>
-   <div class="empty" id="flow-empty">
-    <svg width="44" height="44" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="7" width="32" height="29" rx="5"/><path d="M12 4v7m16-7v7M4 16h32M15 26h10m-5-5v10"/></svg>
-    <strong>Waiting for a request</strong>
-    <p>Submit the form to review the appointment here.</p>
-   </div>
-   <div id="review" hidden>
-    <dl><dt>Patient</dt><dd></dd><dt>Phone</dt><dd></dd><dt>Department</dt><dd></dd><dt>Doctor</dt><dd></dd><dt>Preferred date</dt><dd></dd></dl>
-    <p id="flow-result" tabindex="-1"></p>
-   </div>
-   <div class="decisions">
-    <button type="button" id="approve-demo" disabled>Approve</button>
-    <button type="button" id="reject-demo" disabled>Reject</button>
-    <button type="button" id="clear-demo">Reset demo</button>
-   </div>
-   <div class="visually-hidden" id="flow-notice" role="status" aria-atomic="true"></div>
-  </div>
+<section class="wrap block" id="playground" aria-labelledby="labTitle">
+ <div class="labTop"><div><small>02 / Code playground</small><h2 id="labTitle">Spot the bug<span>.</span></h2></div>
+ <div id="labChoices" role="group" aria-label="Choose a challenge"></div></div>
+ <div class="labBody">
+ <div class="labBrief"><div class="labMeta"><strong id="labName"></strong><span id="labScore"></span></div>
+ <h3 id="labTask"></h3><div id="labHint"></div>
  </div>
- <ol class="flow-guide">
-  <li><strong>Validation</strong>The form checks the sample contact details, department, date and consent.</li>
-  <li><strong>Saving</strong>The browser keeps one pending request until you reset the demo or reload the page.</li>
-  <li><strong>Status change</strong>Approve marks the request as confirmed, and Reject marks it as cancelled.</li>
- </ol>
+ <div class="labEditor"><div class="labMeta"><span id="labFile"></span><span id="labTest"></span></div><div id="labLines" role="group" aria-labelledby="labTask"></div></div>
+ <div class="labBottom">
+ <div id="labAnswer" role="status" aria-live="polite"></div>
+ <div class="labControls"><button id="labFix">Show fix</button><button id="labNext">Next challenge →</button></div></div>
+ </div>
 </section>
+<div id="orbit" aria-hidden="true"></div>
 <section class="wrap block bio" id="about"><div><small>03 / About</small><h2>Code &amp; classroom<span>.</span></h2>
 <div class="timeline">
 <div><small>Feb 2025 – Present</small><strong>Web Developer · BG Infotechs</strong><p>From a hospital appointment flow to a travel booking site, I build public pages and the tools staff use behind them.</p></div>
@@ -304,7 +251,7 @@ function render(filter){
  $('#projects').innerHTML=[0,1,2,3,5,4].map(i=>{
  const [name,slug,stack]=projects[i];
  if(filter!=='All'&&!stack.includes(filter))return '';
- return '<article><button class="poster" data-project="'+i+'" aria-label="Explore '+name+'">'+preview(i)+'</button><div class="card"><h3><button data-project="'+i+'">'+name+'</button></h3><div class="tags">'+stack+'</div><div class="cardLinks"><button data-project="'+i+'">'+(i===4?'Try demo +':'Case study +')+'</button>'+(i===0?'<a href="#behind-the-screen" aria-label="Try the appointment demo">Demo ↓</a>':'')+demoLink(i)+'<a '+link(slug)+'>Source ↗</a></div></div></article>'
+ return '<article><button class="poster" data-project="'+i+'" aria-label="Explore '+name+'">'+preview(i)+'</button><div class="card"><h3><button data-project="'+i+'">'+name+'</button></h3><div class="tags">'+stack+'</div><div class="cardLinks"><button data-project="'+i+'">'+(i===4?'Try demo +':'Case study +')+'</button>'+demoLink(i)+'<a '+link(slug)+'>Source ↗</a></div></div></article>'
  }).join('');
 }
 render('All');
@@ -479,83 +426,70 @@ $('#total').textContent=Object.values(contributions).reduce((n,v)=>n+v,0)+' cont
 const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('seen');observer.unobserve(entry.target)}});
 observer.observe($('.timeline'));
 
-// Self-contained, synthetic data only. No request leaves this page.
-(() => {
- const form = $('#demo-booking');
- const patient = $('#sample-person'), department = $('#sample-dept'), doctor = $('#sample-doctor');
- const date = $('#sample-date'), consent = $('#sample-consent');
- const approve = $('#approve-demo'), reject = $('#reject-demo'), reset = $('#clear-demo');
- const notice = $('#flow-notice'), result = $('#flow-result'), badge = $('#demo-state');
- const people = [['Mina Demo','0000000001'],['Ravi Demo','0000000002']];
- const doctors = new Map([['Cardiology','Dr. A (demo)'],['General Medicine','Dr. B (demo)'],['Paediatrics','Dr. C (demo)']]);
- const calendar = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kathmandu',year:'numeric',month:'2-digit',day:'2-digit'});
- const today = () => {
-  const fields = Object.fromEntries(calendar.formatToParts(new Date()).map(p=>[p.type,p.value]));
-  return [fields.year,fields.month,fields.day].join('-');
- };
- let request = null;
- function refreshDoctors(){
-  const name = doctors.get(department.value);
-  doctor.replaceChildren(new Option('No preference',''));
-  if(name) doctor.add(new Option(name,name));
+;(()=>{
+ const tasks=[
+ ['JavaScript','Point of Sale','checkout.js','Why is the balance Rs 600 instead of Rs 400?',[
+ 'const total = 2 * 750;','const discount = 100;','const paid = 1000;','const due = total + discount;','const balance = due - paid;'],3,'const due = total - discount;','A discount reduces the total to Rs 1,400. After payment, Rs 400 remains.','Look at how the discount affects the total.'],
+ ['React','MetaLink','Plans.jsx','Why does the yearly option still show the monthly price?',[
+ 'function Plans({ yearly }) {','  const monthly = 900;','  const annual = 9600;','  const price = yearly ? monthly : annual;','  return <p>Rs {price}</p>;','}'],3,'  const price = yearly ? annual : monthly;','When yearly is true, React should display the first value, Rs 9,600.','Which price does the true branch select?'],
+ ['CSS','Biogen','services.css','Why do three columns stay on a small phone?',[
+ '.tests { display: grid; grid-template-columns: repeat(3, 1fr); }','@media (min-width: 600px) {','  .tests { grid-template-columns: 1fr; }','}'],1,'@media (max-width: 600px) {','The single column now applies at 600px and below, leaving three columns on wider screens.','Check which screen sizes match the media query.']
+ ];
+ const choices=$('#labChoices'), lines=$('#labLines'), feedback=$('#labAnswer'),fixed=new Set();
+ let current=0;
+ function code(b,s){
+   const snippet=document.createElement('code');b.replaceChildren(snippet);
+   s.split(/(\b(?:const|return|function|\d+)\b|@media)/g).forEach((t,j)=>{
+     if(j%2){const token=document.createElement('span');token.className=/^\d/.test(t)?'num':'word';token.textContent=t;snippet.append(token)}
+     else snippet.append(t);
+   });
+   b.setAttribute('aria-label','Line '+b.dataset.line+' '+s);
  }
- function clearError(){
-  const prev = form.querySelector('[aria-invalid]');
-  if(prev){prev.removeAttribute('aria-invalid');prev.removeAttribute('aria-errormessage')}
-  $('#flow-error').textContent='';
+ function solve(reveal){
+   const [, , , , ,index,fix,why]=tasks[current],b=lines.children[index];
+   fixed.add(current);
+   for(const row of lines.children){row.disabled=true;row.className=''}
+   code(b,fix);b.className='hit';
+   $('#labTest').textContent='✓ Fixed';$('#labTest').className='pass';
+   $('#labScore').textContent=fixed.size+' / 3 fixed';
+   $('#labFix').textContent='Try again';
+   feedback.textContent=(reveal?'Fix':'Correct')+' on line '+(index+1)+'. '+why;
+   $('#labNext').focus({preventScroll:true});
  }
- function invalid(input,message){
-  $('#flow-error').textContent=message;
-  input.setAttribute('aria-invalid','true');
-  input.setAttribute('aria-errormessage','flow-error');
-  input.focus();
+ function show(i){
+   current=i;
+   const [lang,name,file,task,src,index,fix,why,hint]=tasks[i];
+   [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+   $('#labName').textContent=name+' · Practice';
+   $('#labScore').textContent=fixed.size+' / 3 fixed';
+   $('#labTask').textContent=task;
+   $('#labFile').textContent=file;$('#labTest').textContent='1 bug';$('#labTest').className='';
+   $('#labHint').textContent='Select the faulty line in this example.';
+   feedback.textContent='';$('#labFix').textContent='Show fix';lines.replaceChildren();
+   src.forEach((s,j)=>{
+     const b=document.createElement('button');b.dataset.line=j+1;code(b,s);
+     b.onclick=()=>{
+       if(j===index)return solve(false);
+       for(const row of lines.children)row.className='';
+       b.className='miss';feedback.textContent='Line '+(j+1)+' is fine. '+hint;
+     };
+     lines.append(b);
+   });
+   if(fixed.has(i))solve(true);
  }
- function paint(){
-  const state=request?.status;
-  const pending=state==='pending';
-  badge.dataset.status=state||'';
-  badge.textContent=state ? state[0].toUpperCase()+state.slice(1) : 'No request';
-  form.querySelector('fieldset').disabled=Boolean(request);
-  form.querySelector('button').textContent=request?'Request submitted':'Submit request';
-  approve.disabled=reject.disabled=!pending;
-  $('#flow-empty').hidden=Boolean(request);
-  $('#review').hidden=!request;
-  const data=request?[request.name,request.phone,request.department,request.doctor||'No preference',request.preferred_date]:[];
-  $('#review').querySelectorAll('dd').forEach((cell,i)=>cell.textContent=data[i]||'');
-  result.textContent=pending?'Pending review. Approve or reject this sample request.':request?'Request '+state+'. Reset the demo to try another request.':'';
-  notice.textContent=request?request.name+' · '+badge.textContent:'';
- }
- function clearDemo(){
-  request=null;form.reset();refreshDoctors();clearError();
-  date.min=today();date.value=date.min;paint();
- }
- department.addEventListener('change',refreshDoctors);
- form.addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid'))clearError()});
- form.addEventListener('submit',e=>{
-  e.preventDefault();
-  if(request)return;
-  clearError();
-  const [name,phone]=people[patient.selectedIndex]||[];
-  if(!name||name.length<2||name.length>100||!/^[0-9+\s-]{7,20}$/.test(phone))return invalid(patient,'Choose a sample patient.');
-  if(!doctors.has(department.value))return invalid(department,'Choose a department to continue.');
-  if(doctor.value&&doctor.value!==doctors.get(department.value))return invalid(doctor,'Choose a listed doctor or no preference.');
-  date.min=today();
-  if(!date.value||!date.validity.valid)return invalid(date,'Choose today or a later date in Nepal.');
-  if(!consent.checked)return invalid(consent,'Please agree to use the sample details.');
-  request={name,phone,department:department.value,doctor:doctor.value,preferred_date:date.value,status:'pending'};
-  paint();
-  $('#desk-title').focus({preventScroll:true});
-  $('.desk').scrollIntoView({behavior:'instant',block:'nearest'});
- });
- function decide(status){
-  if(request?.status!=='pending')return;
-  request.status=status;paint();result.focus({preventScroll:true});
-  result.scrollIntoView({behavior:'instant',block:'nearest'});
- }
- approve.onclick=()=>decide('confirmed');
- reject.onclick=()=>decide('cancelled');
- reset.onclick=()=>{clearDemo();notice.textContent='Demo reset. No requests.';patient.focus({preventScroll:true});form.scrollIntoView({behavior:'instant',block:'nearest'})};
- clearDemo();
+ tasks.forEach(([lang],i)=>{const b=document.createElement('button');b.textContent=lang;b.onclick=()=>{show(i);b.focus({preventScroll:true})};choices.append(b)});
+ $('#labFix').onclick=()=>{if(fixed.delete(current)){show(current);lines.firstChild.focus()}else solve(true)};
+ $('#labNext').onclick=()=>{show((current+1)%tasks.length);choices.children[current].focus()};
+ show(0);
+ const ring=$('#orbit'),mq=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+ const hide=()=>ring.className='';
+ document.addEventListener('pointermove',e=>{
+  if(!mq.matches||e.pointerType!=='mouse'||e.target.closest('dialog,input,textarea,select,[contenteditable]'))return hide();
+  ring.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+  ring.className=e.target.closest('a,button:enabled,summary')?'visible hot':'visible';
+ },{passive:true});
+ document.documentElement.addEventListener('pointerleave',hide);
+ window.addEventListener('blur',hide);document.addEventListener('keydown',hide);
 })();
 </script></body></html>
 
