@@ -136,7 +136,7 @@ body:not(.paused) .timeline.seen div{animation:reveal .55s both}body:not(.paused
 
 .labTop,.labMeta,.labControls,#labChoices{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .labTop{align-items:end;margin-bottom:20px}
-#labChoices{gap:6px}
+#labChoices{gap:6px;justify-content:flex-start}@media(max-width:540px){#labChoices{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#playground #labChoices button{padding-inline:3px}}
 #labChoices button,.labControls button{font-size:14px;border-radius:24px;border:1px solid var(--line);padding:9px 16px;min-height:42px}
 #labChoices [aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .labBody{display:grid;grid-template-columns:42% 58%;border:1px solid var(--line);background:var(--panel);border-radius:18px;overflow:hidden}
@@ -427,14 +427,45 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(
 observer.observe($('.timeline'));
 
 ;(()=>{
- const tasks=[
+ const bank=[
  ['JavaScript','Point of Sale','checkout.js','Why is the balance Rs 600 instead of Rs 400?',[
  'const total = 2 * 750;','const discount = 100;','const paid = 1000;','const due = total + discount;','const balance = due - paid;'],3,'const due = total - discount;','A discount reduces the total to Rs 1,400. After payment, Rs 400 remains.','Look at how the discount affects the total.'],
  ['React','MetaLink','Plans.jsx','Why does the yearly option still show the monthly price?',[
  'function Plans({ yearly }) {','  const monthly = 900;','  const annual = 9600;','  const price = yearly ? monthly : annual;','  return <p>Rs {price}</p>;','}'],3,'  const price = yearly ? annual : monthly;','When yearly is true, React should display the first value, Rs 9,600.','Which price does the true branch select?'],
  ['CSS','Biogen','services.css','Why do three columns stay on a small phone?',[
  '.tests { display: grid; grid-template-columns: repeat(3, 1fr); }','@media (min-width: 600px) {','  .tests { grid-template-columns: 1fr; }','}'],1,'@media (max-width: 600px) {','The single column now applies at 600px and below, leaving three columns on wider screens.','Check which screen sizes match the media query.']
+ ,['Laravel','Attariya Hospital','Visits.php','Why does the pending list show confirmed visits?',[
+ '$visits = Appointment::query()', "  ->where('status', 'confirmed')","  ->orderBy('preferred_date')",'  ->get();'],1,"  ->where('status', 'pending')",'The filter now selects only requests awaiting review.','Look at the status used in the filter.']
+ ,['Laravel','JSP Travel','Trips.php','Why does the newest trip appear last?',[
+ '$trips = Trip::query()', "  ->where('active', true)", "  ->oldest('created_at')",'  ->get();'],2,"  ->latest('created_at')",'Sorting by creation time in descending order puts the newest trip first.','Check the direction of the date sort.']
+ ,['Laravel','Point of Sale','OrderRequest.php','Why is an order with zero items valid?',[
+ 'return [',"  'quantity' => [","    'required', 'integer',","    'min:0',",'  ],','];'],3,"    'min:1',",'An integer minimum of one excludes empty orders.','Which rule allows zero?']
+ ,['PHP','Point of Sale','receipt.php','Why does the receipt show only the last item price?',[
+ '$items = [200, 500, 300];','$sum = 0;','foreach ($items as $price) {','  $sum = $price;','}','echo $sum;'],3,'  $sum += $price;','Adding each price to the running total gives Rs 1,000.','Check whether the loop keeps the previous sum.']
+ ,['PHP','JSP Travel','trip.php','Why does the first stop display as Attariya?',[
+ "$stops = ['Geta', 'Attariya'];",'$first = $stops[1];','echo $first;'],1,'$first = $stops[0];','The first item in this list is at index zero.','Check where list indexes start.']
+ ,['PHP','MetaLink','plan.php','Why does the free plan show the default fee of 500?',[
+ '$fee = 0;','$default = 500;','$price = $fee ?: $default;','echo $price;'],2,'$price = $fee ?? $default;','Null coalescing preserves zero as a valid fee.','The shorthand ternary treats zero as false.']
+ ,['JavaScript','MetaLink','plans.js','Why does Rs 1000 sort before Rs 500?',[
+ 'const fees = [500, 1000, 250];','fees.sort();','console.log(fees);'],1,'fees.sort((a, b) => a - b);','The comparator sorts numbers by value instead of comparing text.','Look at the default sort order.']
+ ,['JavaScript','JSP Travel','booking.js','Why do two adults and one child give a count of 21?',[
+ 'const adults = "2";','const kids = 1;','const guests = adults + kids;','console.log(guests);'],2,'const guests = Number(adults) + kids;','Converting the text input to a number makes addition produce 3.','Check the types before adding.']
+ ,['React','Biogen','Tests.jsx','Why are the test names missing from this list?',[
+ 'function Tests({ names }) {','  return <ul>{names.map(n => {','    <li key={n}>{n}</li>;','  })}</ul>;','}'],2,'    return <li key={n}>{n}</li>;','A callback with braces needs an explicit return for each list item.','What does the map callback return?']
+ ,['React','MetaLink','Menu.jsx','Why does the second click leave the menu open?',[
+ 'function Menu() {','  const [open, setOpen] = useState(false);','  const toggle = () => setOpen(true);','  return <button onClick={toggle}>','    {open ? "Close" : "Open"}','  </button>;','}'],2,'  const toggle = () => setOpen(v => !v);','Inverting the previous state lets the same button open and close the menu.','Does the handler ever set false?']
+ ,['CSS','Aerosan','gallery.css','Why do the photos stretch instead of cropping to fill the frame?',[
+ '.gallery img {','  width: 100%;','  height: 180px;','  object-fit: fill;','}'],3,'  object-fit: cover;','Cover preserves the photo proportions while cropping the extra area.','Look at how the image fits its box.']
+ ,['CSS','JSP Travel','cards.css','Why is the gap missing between the three cards?',[
+ '.trips {','  display: block;','  grid-template-columns: repeat(3, 1fr);','  gap: 16px;','}'],1,'  display: grid;','Grid activates the column template and the space between columns.','Is the parent using a grid layout?']
  ];
+ const topics=[...new Set(bank.map(q=>q[0]))];
+ let previous={};
+ try{previous=JSON.parse(sessionStorage.getItem('mk.quiz.v1'))||{}}catch{}
+ const draw=list=>list[Math.floor(Math.random()*list.length)];
+ const tasks=topics.map(topic=>draw(bank.filter(q=>q[0]===topic && q[3]!==previous[topic])));
+ const start=draw(topics.map((_,i)=>i).filter(i=>i!==previous.start));
+ try{sessionStorage.setItem('mk.quiz.v1',JSON.stringify({start,...Object.fromEntries(tasks.map(q=>[q[0],q[3]]))}))}catch{}
  const choices=$('#labChoices'), lines=$('#labLines'), feedback=$('#labAnswer'),fixed=new Set();
  let current=0;
  function code(b,s){
@@ -451,7 +482,7 @@ observer.observe($('.timeline'));
    for(const row of lines.children){row.disabled=true;row.className=''}
    code(b,fix);b.className='hit';
    $('#labTest').textContent='✓ Fixed';$('#labTest').className='pass';
-   $('#labScore').textContent=fixed.size+' / 3 fixed';
+   $('#labScore').textContent=fixed.size+' / '+tasks.length+' fixed';
    $('#labFix').textContent='Try again';
    feedback.textContent=(reveal?'Fix':'Correct')+' on line '+(index+1)+'. '+why;
    $('#labNext').focus({preventScroll:true});
@@ -461,10 +492,10 @@ observer.observe($('.timeline'));
    const [lang,name,file,task,src,index,fix,why,hint]=tasks[i];
    [...choices.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
    $('#labName').textContent=name+' · Practice';
-   $('#labScore').textContent=fixed.size+' / 3 fixed';
+   $('#labScore').textContent=fixed.size+' / '+tasks.length+' fixed';
    $('#labTask').textContent=task;
    $('#labFile').textContent=file;$('#labTest').textContent='1 bug';$('#labTest').className='';
-   $('#labHint').textContent='Select the faulty line in this example.';
+   $('#labHint').textContent='Pick the faulty line. Refresh for five new questions.';
    feedback.textContent='';$('#labFix').textContent='Show fix';lines.replaceChildren();
    src.forEach((s,j)=>{
      const b=document.createElement('button');b.dataset.line=j+1;code(b,s);
@@ -480,7 +511,7 @@ observer.observe($('.timeline'));
  tasks.forEach(([lang],i)=>{const b=document.createElement('button');b.textContent=lang;b.onclick=()=>{show(i);b.focus({preventScroll:true})};choices.append(b)});
  $('#labFix').onclick=()=>{if(fixed.delete(current)){show(current);lines.firstChild.focus()}else solve(true)};
  $('#labNext').onclick=()=>{show((current+1)%tasks.length);choices.children[current].focus()};
- show(0);
+ show(start);
  const ring=$('#orbit'),mq=matchMedia('(pointer:fine) and (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
  const hide=()=>ring.className='';
  document.addEventListener('pointermove',e=>{
